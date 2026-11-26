@@ -40,4 +40,4 @@ app.use((err: Error, req: Request, res: Response, next: NextFunction) => {
   res.status(500).json({ message: err.message });
 });
 
-app.listen(port, () => { console.log(`Serveur lancé sur le port ${port}`); });
+app.listen(port, () => {});

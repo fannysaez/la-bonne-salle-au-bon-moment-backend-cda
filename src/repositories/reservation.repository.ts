@@ -1,7 +1,10 @@
 import { ReservationModel } from "../models/reservation.model.ts";
 import type { CreateReservationDto, UpdateReservationDto } from '../dto/reservation.dto.ts';
 
-const findAll = () => ReservationModel.find().populate('userId').populate('roomId');
+const findAll = (skip: number, limit: number) =>
+  ReservationModel.find().populate('userId').populate('roomId').skip(skip).limit(limit);
+
+const countAll = () => ReservationModel.countDocuments();
 
 const findById = (id: string) => ReservationModel.findById(id).populate('userId').populate('roomId');
 
@@ -23,4 +26,4 @@ const findConflict = (roomId: string, startDate: string, endDate: string, exclud
     endDate: { $gt: new Date(startDate) }
   });
 
-export const ReservationRepository = { findAll, findById, create, update, patch, remove, findConflict };
+export const ReservationRepository = { findAll, findById, create, update, patch, remove, findConflict, countAll };

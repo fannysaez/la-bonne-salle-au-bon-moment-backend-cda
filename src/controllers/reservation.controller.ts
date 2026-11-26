@@ -4,8 +4,10 @@ import type { CreateReservationDto, UpdateReservationDto } from '../dto/reservat
 
 export const getAll = async (req: Request, res: Response) => {
   try {
-    const reservations = await ReservationService.getAll();
-    res.json(reservations);
+    const page = parseInt(req.query.page as string) || 1;
+    const limit = parseInt(req.query.limit as string) || 10;
+    const result = await ReservationService.getAll(page, limit);
+    res.json(result);
   } catch (error) {
     res.status(500).json({ message: 'Erreur serveur' });
   }

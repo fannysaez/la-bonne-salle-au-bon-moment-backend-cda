@@ -1,7 +1,17 @@
 import { ReservationRepository } from '../repositories/reservation.repository.ts';
 import type { CreateReservationDto, UpdateReservationDto } from '../dto/reservation.dto.ts';
 
-const getAll = () => ReservationRepository.findAll();
+const getAll = async (page: number, limit: number) => {
+  const skip = (page - 1) * limit;
+  const [data, total] = await Promise.all([
+    ReservationRepository.findAll(skip, limit),
+    ReservationRepository.countAll()
+  ]);
+  return {
+    data,
+    pagination: { total, page, limit, totalPages: Math.ceil(total / limit) }
+  };
+};
 
 const getById = (id: string) => ReservationRepository.findById(id);
 

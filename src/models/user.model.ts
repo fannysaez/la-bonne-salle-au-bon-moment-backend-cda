@@ -15,6 +15,15 @@ const userSchema = new Schema<IUser>({
   email: { type: String, required: true, unique: true },
   password: { type: String, required: true },
   roleId: { type: Schema.Types.ObjectId, ref: 'Role', required: true }
+}, {
+  toJSON: {
+    virtuals: true,
+    transform: (_doc: any, ret: any) => {
+      ret.id = ret._id;
+      delete ret._id;
+      delete ret.__v;
+    }
+  }
 });
 
 export const UserModel = model<IUser>('User', userSchema);

@@ -13,6 +13,15 @@ const reservationSchema = new Schema<IReservation>({
   roomId: { type: Schema.Types.ObjectId, ref: 'Room', required: true },
   startDate: { type: Date, required: true },
   endDate: { type: Date, required: true }
+}, {
+  toJSON: {
+    virtuals: true,
+    transform: (_doc: any, ret: any) => {
+      ret.id = ret._id;
+      delete ret._id;
+      delete ret.__v;
+    }
+  }
 });
 
 export const ReservationModel = model<IReservation>('Reservation', reservationSchema);
